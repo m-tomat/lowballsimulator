@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Lowball Chronicles - An interactive choose-your-own-adventure about Facebook Marketplace">
+    <title>The Lowball Chronicles - Interactive Adventure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">💬 The Lowball Chronicles</h1>
+            
+            <!-- Vibe Meters -->
+            <div class="vibe-meters">
+                <div class="meter-container">
+                    <div class="vibe-meter-label">VIBE METER</div>
+                    <div class="vibe-meter-value" id="vibeMeter">0</div>
+                </div>
+                <div class="meter-container">
+                    <div class="sustainable-meter-label">Sustainable Code %</div>
+                    <div class="sustainable-meter-value">0</div>
+                </div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            <div class="choice-counter">Choice <span id="choiceCount">0</span> of 10</div>
+        </header>
+
+        <!-- Main Story Area -->
+        <main class="story-container">
+            <!-- Image Container -->
+            <div class="image-container" id="imageContainer">
+                <div class="image-loader" id="imageLoader">
+                    <div class="spinner"></div>
+                    <p>Generating illustration...</p>
+                </div>
+                <img id="storyImage" class="story-image" alt="Story illustration" style="display: none;">
+            </div>
+
+            <!-- Story Text -->
+            <div class="story-content">
+                <div class="story-text" id="storyText">
+                    <!-- Story text will be dynamically loaded here -->
+                </div>
+
+                <!-- Choice Buttons -->
+                <div class="choices" id="choicesContainer">
+                    <!-- Choice buttons will be dynamically loaded here -->
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="restartBtn" style="display: none;">
+                        ↺ Start New Adventure
+                    </button>
+                    <button class="btn btn-secondary" id="backBtn" style="display: none;">
+                        ← Go Back
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2025 The Lowball Chronicles | An AI-Powered Interactive Story ft. Professor Kawell & John Cena</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="story-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

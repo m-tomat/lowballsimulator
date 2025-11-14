@@ -1,0 +1,526 @@
+:root {
+    --messenger-blue: #0084ff;
+    --messenger-gradient: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+    --bg-light: #f0f2f5;
+    --bg-white: #ffffff;
+    --text-dark: #050505;
+    --text-gray: #65676b;
+    --bubble-sent: #0084ff;
+    --bubble-received: #e4e6eb;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+    --border-radius: 18px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-light);
+    min-height: 100vh;
+    color: var(--text-dark);
+    line-height: 1.5;
+    animation: flashingBackground 8s ease-in-out infinite;
+}
+
+@keyframes flashingBackground {
+    0% { background-color: #f0f2f5; }
+    14% { background-color: #ffe6e6; }
+    28% { background-color: #e6f3ff; }
+    42% { background-color: #fff0e6; }
+    56% { background-color: #f0e6ff; }
+    70% { background-color: #e6ffe6; }
+    84% { background-color: #ffe6f9; }
+    100% { background-color: #f0f2f5; }
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header Styles - Messenger Top Bar */
+.header {
+    background: var(--bg-white);
+    padding: 12px 20px;
+    border-bottom: 1px solid #e4e6eb;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+}
+
+.title {
+    font-size: 1.5rem;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Vibe Meters Container */
+.vibe-meters {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.meter-container {
+    text-align: center;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.vibe-meter-label {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #ff0000;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 3px 3px 6px rgba(255, 0, 0, 0.4), 0 0 20px rgba(255, 0, 0, 0.6);
+    animation: glow 1.5s ease-in-out infinite;
+    line-height: 1.2;
+}
+
+.vibe-meter-value {
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: #ff0000;
+    animation: countUp 0.1s linear;
+    text-shadow: 4px 4px 8px rgba(255, 0, 0, 0.5), 0 0 30px rgba(255, 0, 0, 0.7);
+}
+
+.sustainable-meter-label {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #ff0000;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 6px rgba(255, 0, 0, 0.4), 0 0 20px rgba(255, 0, 0, 0.6);
+    line-height: 1.2;
+}
+
+.sustainable-meter-value {
+    font-size: 4rem;
+    font-weight: 900;
+    color: #ff0000;
+    text-shadow: 4px 4px 8px rgba(255, 0, 0, 0.5), 0 0 30px rgba(255, 0, 0, 0.7);
+}
+
+@keyframes glow {
+    0%, 100% { 
+        text-shadow: 3px 3px 6px rgba(255, 0, 0, 0.4), 0 0 20px rgba(255, 0, 0, 0.6), 0 0 40px rgba(255, 0, 0, 0.4);
+        transform: scale(1);
+    }
+    50% { 
+        text-shadow: 3px 3px 10px rgba(255, 0, 0, 0.7), 0 0 40px rgba(255, 0, 0, 0.9), 0 0 60px rgba(255, 0, 0, 0.6);
+        transform: scale(1.05);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes countUp {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+}
+
+.progress-bar {
+    width: 100%;
+    height: 3px;
+    background: #e4e6eb;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--messenger-gradient);
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+.choice-counter {
+    color: var(--text-gray);
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* Main Story Container - Messenger Chat Style */
+.story-container {
+    background: var(--bg-white);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Image Container - Messenger Media Style */
+.image-container {
+    width: 100%;
+    max-height: 450px;
+    position: relative;
+    background: #000;
+    overflow: hidden;
+}
+
+.image-loader {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 10;
+}
+
+.image-loader p {
+    color: white;
+    margin-top: 20px;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: var(--messenger-blue);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.story-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: fadeIn 0.5s ease-in;
+}
+
+/* Story Content - Messenger Chat Bubbles */
+.story-content {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.story-text {
+    background: var(--bubble-received);
+    border-radius: var(--border-radius);
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--text-dark);
+    animation: slideInLeft 0.4s ease-out;
+    position: relative;
+    max-width: 85%;
+}
+
+.story-text::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 12px;
+    width: 20px;
+    height: 20px;
+    background: var(--bubble-received);
+    border-radius: 0 0 20px 0;
+    transform: rotate(-45deg);
+}
+
+.story-text p {
+    margin-bottom: 12px;
+}
+
+.story-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* Choices - Messenger Button Style */
+.choices {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    animation: slideInUp 0.4s ease-out;
+}
+
+.choice-btn {
+    background: var(--messenger-blue);
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: slideInRight 0.4s ease-out;
+}
+
+.choice-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.choice-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.choice-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    background: #006ee6;
+}
+
+.choice-btn:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 600;
+}
+
+.btn-secondary {
+    background: var(--bubble-received);
+    color: var(--text-dark);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+    background: #d8dadf;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: var(--bg-white);
+    color: var(--text-gray);
+    font-size: 0.85rem;
+    border-top: 1px solid #e4e6eb;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .title {
+        font-size: 1.2rem;
+    }
+
+    .vibe-meter-label {
+        font-size: 2rem;
+    }
+
+    .vibe-meter-value {
+        font-size: 2.8rem;
+    }
+
+    .sustainable-meter-label {
+        font-size: 1.5rem;
+    }
+
+    .sustainable-meter-value {
+        font-size: 2.5rem;
+    }
+
+    .image-container {
+        max-height: 300px;
+    }
+
+    .story-content {
+        padding: 15px;
+    }
+
+    .story-text {
+        font-size: 0.95rem;
+        max-width: 90%;
+    }
+
+    .choice-btn {
+        font-size: 0.9rem;
+        padding: 12px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0;
+    }
+
+    .header {
+        padding: 10px 15px;
+    }
+
+    .vibe-meters {
+        gap: 10px;
+    }
+
+    .vibe-meter-label {
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+    }
+
+    .vibe-meter-value {
+        font-size: 2.2rem;
+    }
+
+    .sustainable-meter-label {
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+    }
+
+    .sustainable-meter-value {
+        font-size: 2rem;
+    }
+
+    .image-container {
+        max-height: 250px;
+    }
+
+    .story-content {
+        padding: 12px;
+    }
+
+    .story-text {
+        font-size: 0.9rem;
+        max-width: 95%;
+    }
+}
+
+/* Ending Styles - Messenger Special Message */
+.ending {
+    background: var(--messenger-gradient);
+    padding: 24px;
+    border-radius: 20px;
+    margin-top: 20px;
+    text-align: center;
+    animation: slideInUp 0.6s ease-out;
+    box-shadow: var(--shadow-lg);
+}
+
+.ending h2 {
+    color: white;
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+    font-weight: 700;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.ending p {
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Scrollbar Styling */
+.story-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.story-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.story-content::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+.story-content::-webkit-scrollbar-thumb:hover {
+    background: #999;
+}
